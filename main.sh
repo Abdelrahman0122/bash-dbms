@@ -46,13 +46,14 @@ function valid_value {                 # checks a value against its column type 
 
 source ./db.sh                         # load the database functions into this shell (Day 2: Example - Using sourcing)
 source ./table.sh                      # load the table functions into this shell (Day 2: Using sourcing)
+source ./sql.sh                        # load the SQL mode, the project bonus (Day 2: Using sourcing)
 
 # the select loop is left with break after every choice,
 # so the while loop starts it again and the menu is shown again
 while true                             # loop forever until a break (Day 3: The while command, The break command)
 do
     PS3="Main menu > "                 # PS3 is the prompt that select shows (Day 3: The select command and Menus)
-    select choice in "Create Database" "List Databases" "Connect To Database" "Drop Database" "Exit"   # print a numbered menu, the picked item goes in choice (Day 3: select)
+    select choice in "Create Database" "List Databases" "Connect To Database" "Drop Database" "SQL Mode" "Exit"   # print a numbered menu, the picked item goes in choice (Day 3: select)
     do
         case $choice in                # decide what to do with the picked item (Day 3: The case command)
         "Create Database")             # the user picked 1
@@ -73,7 +74,10 @@ do
             read name                  # read the database name (Day 2: Reading User Input)
             drop_db "$name"            # call the function from db.sh
             ;;
-        "Exit")                        # the user picked 5
+        "SQL Mode")                    # the user picked 5
+            sql_mode                   # call the function from sql.sh; type SQL instead of using the menus
+            ;;
+        "Exit")                        # the user picked 6
             break 2                    # leave 2 loops: select and while, so the script ends (Day 3: Example for Nested Loops)
             ;;
         *)                             # anything that is not in the menu (Day 3: The case command)
