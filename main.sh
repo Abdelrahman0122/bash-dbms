@@ -38,11 +38,12 @@ function valid_value {
 source ./db.sh
 source ./table.sh
 source ./sql.sh
+source ./gui.sh
 
 while true
 do
     PS3="Main menu > "
-    select choice in "Create Database" "List Databases" "Connect To Database" "Drop Database" "SQL Mode" "Exit"
+    select choice in "Create Database" "List Databases" "Connect To Database" "Drop Database" "SQL Mode" "GUI Mode" "Exit"
     do
         case $choice in
         "Create Database")
@@ -65,6 +66,9 @@ do
             ;;
         "SQL Mode")
             sql_mode
+            ;;
+        "GUI Mode")
+            gui_mode
             ;;
         "Exit")
             break 2
